@@ -1,0 +1,33 @@
+services:
+  frontend:
+    restart: always
+    container_name: frontend
+    buiild:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - 8501:8501
+    volumes:
+      - ./frontend/code:/app/code
+    tty: true
+    depends_on:
+      - backend
+    networks:
+      - intranet
+
+  backend:
+    restart: always
+    container_name: backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - 8000:8000
+    volumes:
+      - ./backend/code:/app/code
+    tty: true
+    networks:
+      - intranet
+
+networks:
+  intranet:
