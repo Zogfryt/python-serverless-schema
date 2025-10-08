@@ -5,6 +5,7 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 WORKDIR /app
 
 COPY ./code ./code
+COPY ./pyproject.toml ./pyproject.toml
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --no-dev --compile-bytecode
@@ -21,4 +22,4 @@ ENV PATH="/app/.venv/bin:$PATH"
 
 EXPOSE 8000
 
-CMD ["fastapi", "run", "code/main.py"]
+CMD ["fastapi", "run", "/app/code/main.py"]
